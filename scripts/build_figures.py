@@ -633,6 +633,34 @@ def fig_m3_loss() -> None:
     finish(fig, "m3_loss", "training", "Pretraining ran stably for 37 hours, with no restarts or skipped steps", "Dotted lines: decay and new data mix from 9.0B, context 4,096 from 9.6B. The first steps are above the axis.", M3.name + "/metrics.jsonl", 0.86)
 
 
+def fig_m3_train_val() -> None:
+    rows = metrics(M3 / "metrics.jsonl")
+    evals = [r for r in jl(M3 / "eval.jsonl") if "val" in r]
+    x, smooth = [r["tokens"] / 1e9 for r in rows], rolling([r["loss"] for r in rows], 25)
+    vx, vy = [r["tokens"] / 1e9 for r in evals], [r["val"]["loss"] for r in evals]
+    fig, axes = plt.subplots(1, 2, figsize=(7.8, 3.2))
+    for ax, log in zip(axes, (False, True)):
+        ax.plot(x, smooth, color=BLUE, linewidth=1.6, label="Training loss, rolling median")
+        ax.plot(vx, vy, color=INK, linewidth=0, marker="o", markersize=3.2, label=f"Validation loss, {evals[-1]['val']['tokens'] / 1e6:.1f}M held-out tokens")
+        ax.set_ylim(2, 7 if log else 4.5)
+        if log:
+            ax.set_xscale("log")
+            ax.set_xlim(0.02, 12)
+            ax.set_title("Log scale, from 0.02B tokens")
+        else:
+            phases(ax)
+            ax.set_title("Linear scale")
+        ax.set_xlabel("tokens trained, billions")
+        grid(ax, "both")
+    axes[0].set_ylabel("loss, nats per token")
+    axes[0].legend(frameon=False, fontsize=7.5, loc="upper right")
+    gap = vy[-1] - statistics.median([r["loss"] for r in rows[-25:]])
+    finish(fig, "m3_train_val_loss", "training", "Validation loss tracked training loss; the decay phase's data mix pulled training loss lower",
+           f"Validation: held-out pretraining split every 0.25B tokens. Dotted: decay and new mix from 9.0B, 4,096 context from 9.6B. "
+           f"Final validation {vy[-1]:.3f}, final training median {vy[-1] - gap:.3f}.",
+           M3.name + "/metrics.jsonl, eval.jsonl", 0.84)
+
+
 def fig_m3_signals() -> None:
     rows = metrics(M3 / "metrics.jsonl")
     x = [r["tokens"] / 1e9 for r in rows]
@@ -830,7 +858,7 @@ def write_index() -> None:
 
 
 ALL = [fig_t2d_scores, fig_t2d_gap, fig_t2d_tasks, fig_t2d_cuad, fig_t2d_cpu, fig_t2d_size, fig_t2d_dev_test, fig_t2d_lr, fig_t2d_loss, fig_billsum, fig_base_mean, fig_base_tasks, fig_base_few, fig_base_size, fig_base_bpb,
-       fig_base_speed, fig_base_speed_quality, fig_cpu_threads, fig_cpu_ram_speed, fig_gguf_ram_speed, fig_gguf_rivals, fig_v1_v2, fig_checkpoints, fig_chat, fig_xstest, fig_m3_loss, fig_m3_signals, fig_m3_bpb, fig_m3_gate, fig_m3_lr, fig_ladder, fig_ladder_seeds, fig_proxy_lr, fig_sft, fig_sft_heldout, fig_tune]
+       fig_base_speed, fig_base_speed_quality, fig_cpu_threads, fig_cpu_ram_speed, fig_gguf_ram_speed, fig_gguf_rivals, fig_v1_v2, fig_checkpoints, fig_chat, fig_xstest, fig_m3_loss, fig_m3_train_val, fig_m3_signals, fig_m3_bpb, fig_m3_gate, fig_m3_lr, fig_ladder, fig_ladder_seeds, fig_proxy_lr, fig_sft, fig_sft_heldout, fig_tune]
 
 
 def main() -> int:

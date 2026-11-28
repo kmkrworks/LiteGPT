@@ -17,6 +17,7 @@ Run from the repository root with `uv run python`. Each script's first lines giv
 | Release | `python -m litegpt.export.to_hf` | Export a checkpoint to the Hugging Face layout and run the registered checks |
 | Reports | `build_report.py` | Generate `runs/report-latest/REPORT.md` from run records |
 | Reports | `build_figures.py` | Generate every chart in `docs/figures/` from run records. `--check` finds stale charts |
+| Reports | `training_stats.py` | Generate the compute section of `docs/training.md` (wall-clock hours, MFU, training memory) from run records. `--check` finds a stale section |
 
 Evaluation runs through `python -m litegpt.eval.run` and `python -m litegpt.eval.native` ([docs/evaluation.md](../docs/evaluation.md)).
 

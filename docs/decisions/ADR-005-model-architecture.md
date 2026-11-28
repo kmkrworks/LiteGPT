@@ -1,6 +1,6 @@
 # ADR-005: V2 model architecture
 
-Status: Accepted (evidence pending M2 proxy ladder)
+Status: Accepted. Evidence: the design ladder, below.
 Date: 2026-10-06
 Spec fields: `model`, `tokenizer`, `chat_template`
 
@@ -47,4 +47,5 @@ V2 must improve capability per parameter and per unit of compute, and stay train
 - The V1 code stays in place for baselines until M5, then moves to `legacy/v1/`.
 
 ## Evidence
-- Pending M2: the proxy architecture ladder (V1-arch → +RoPE → +RMSNorm/QK-norm → +SwiGLU → +GQA → +deep-thin → +tokenizer → +mixture), with registry IDs and the report section generated from the records.
+- The proxy architecture ladder (V1-arch → +RoPE → +RMSNorm/QK-norm → +SwiGLU → +GQA → +deep-thin → +tokenizer → +mixture) ran with each step registered: [Training](../training.md#design-experiments-exp-m2-ladder).
+- The depth step (wide 8 × 576 to deep 18 × 384 at the same non-embedding size) was level on general text and 4.1% better on code bits per byte. No other depth was trained at full size: [Why 28 layers](../architecture.md#why-28-layers).

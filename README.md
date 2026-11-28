@@ -119,6 +119,7 @@ Once downloaded, everything runs offline. More in [docs/inference.md](docs/infer
 | Design | Each architecture change tested one at a time on small proxy models, on the laptop GPU |
 | Data | Web, synthetic textbooks, math and code, with benchmark text filtered out and licences audited |
 | Pretraining | 37 hours on one rented A100, with no restarts and no skipped steps |
+| Efficiency | 62% model FLOPs utilisation in pretraining against the A100's measured ceiling, at a 36.3 GiB GPU-memory peak; 54.5 A100 hours and 49.2 laptop-GPU hours of training in all. [Compute](docs/training.md#compute-time-throughput-and-memory) |
 | Chat fine-tuning | 3 epochs on curated conversations, passing its registered quality gate |
 | Evaluation | One suite for V2 and 16 other models, plus a fine-tuned text-to-data benchmark |
 

@@ -116,6 +116,10 @@ Generated from the run records by `python -m scripts.build_figures`. Don't edit 
 
 *Dotted lines: decay and new data mix from 9.0B, context 4,096 from 9.6B. The first steps are above the axis.* Source: `20261101T142254Z-train-m3-673cd85/metrics.jsonl`.
 
+![Validation loss tracked training loss; the decay phase's data mix pulled training loss lower](m3_train_val_loss.svg)
+
+*Validation: held-out pretraining split every 0.25B tokens. Dotted: decay and new mix from 9.0B, 4,096 context from 9.6B. Final validation 2.449, final training median 2.154.* Source: `20261101T142254Z-train-m3-673cd85/metrics.jsonl, eval.jsonl`.
+
 ![Learning rate, gradients and speed across pretraining](m3_signals.svg)
 
 *Speed drops at 9.6B, when the context doubles. The early gradient norms are above the axis.* Source: `20261101T142254Z-train-m3-673cd85/metrics.jsonl`.

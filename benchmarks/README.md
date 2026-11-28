@@ -20,6 +20,9 @@ Results go to [`runs/`](../runs/README.md). Conventions: [docs/benchmarking.md](
 | `eval_speed.py` | Whether a faster evaluation path gives the same answer |
 | `power_sweep.py` | The GPU operating point: speed against power and heat |
 | `ablation.py` | The proxy model behind the ladder, with switchable V1 and V2 parts |
+| `vram_breakdown.py` | Training memory by component (weights, AdamW state, gradients, saved activations) |
+| `cpu_bench.py` | CPU speed and RAM through PyTorch, and of GGUF files through llama.cpp (`gguf`, `gguf-all`), with Raspberry Pi estimates |
+| `gguf_check.py` | GGUF files against PyTorch: token ids, perplexity, greedy output and the chat path |
 | `telemetry.py` | GPU power, heat and throttling during a run |
 
 ```bash

@@ -1,0 +1,123 @@
+{
+  "rows": [
+    {
+      "seq_len": 2048,
+      "micro_batch": 1,
+      "params": 201373952,
+      "weights_bytes": 806558720,
+      "optimizer_state_bytes": 1610992856,
+      "resident_before_step_bytes": 2445950976,
+      "saved_activations_bytes": 2186269696,
+      "gradients_bytes": 805495808,
+      "after_backward_bytes": 3286588928,
+      "peak_allocated_bytes": 4900656640,
+      "peak_reserved_bytes": 5049942016,
+      "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "torch": "2.14.1+cu130"
+    },
+    {
+      "seq_len": 2048,
+      "micro_batch": 2,
+      "params": 201373952,
+      "weights_bytes": 806558720,
+      "optimizer_state_bytes": 1610992856,
+      "resident_before_step_bytes": 2447949824,
+      "saved_activations_bytes": 3958715392,
+      "gradients_bytes": 805495808,
+      "after_backward_bytes": 3264601600,
+      "peak_allocated_bytes": 6943536640,
+      "peak_reserved_bytes": 7061110784,
+      "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "torch": "2.14.1+cu130"
+    },
+    {
+      "seq_len": 2048,
+      "micro_batch": 4,
+      "params": 201373952,
+      "weights_bytes": 806558720,
+      "optimizer_state_bytes": 1610992856,
+      "resident_before_step_bytes": 2439757824,
+      "saved_activations_bytes": 7374107648,
+      "gradients_bytes": 805495808,
+      "after_backward_bytes": 3258113536,
+      "peak_allocated_bytes": 10887607808,
+      "peak_reserved_bytes": 11158945792,
+      "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "torch": "2.14.1+cu130"
+    },
+    {
+      "seq_len": 2048,
+      "micro_batch": 8,
+      "params": 201373952,
+      "weights_bytes": 806558720,
+      "optimizer_state_bytes": 1610992856,
+      "resident_before_step_bytes": 2437529600,
+      "saved_activations_bytes": 14311191552,
+      "gradients_bytes": 805495808,
+      "after_backward_bytes": 3256540672,
+      "peak_allocated_bytes": 18896205312,
+      "peak_reserved_bytes": 19723714560,
+      "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "torch": "2.14.1+cu130"
+    },
+    {
+      "seq_len": 4096,
+      "micro_batch": 1,
+      "params": 201373952,
+      "weights_bytes": 807607296,
+      "optimizer_state_bytes": 1610992856,
+      "resident_before_step_bytes": 2446901248,
+      "saved_activations_bytes": 3958715392,
+      "gradients_bytes": 805495808,
+      "after_backward_bytes": 3260931584,
+      "peak_allocated_bytes": 6942488064,
+      "peak_reserved_bytes": 7071596544,
+      "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "torch": "2.14.1+cu130"
+    },
+    {
+      "seq_len": 4096,
+      "micro_batch": 2,
+      "params": 201373952,
+      "weights_bytes": 807607296,
+      "optimizer_state_bytes": 1610992856,
+      "resident_before_step_bytes": 2441986048,
+      "saved_activations_bytes": 7376335872,
+      "gradients_bytes": 805495808,
+      "after_backward_bytes": 3257196032,
+      "peak_allocated_bytes": 10892064256,
+      "peak_reserved_bytes": 11133779968,
+      "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "torch": "2.14.1+cu130"
+    }
+  ],
+  "projection": {
+    "2048": {
+      "micro_batch": 16,
+      "saved_activations_per_sequence_bytes": 1729603388.104348,
+      "saved_activations_bytes": 28145212576.278263,
+      "peak_allocated_bytes": 34865577276.10435,
+      "fitted_on_micro_batches": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    "4096": {
+      "micro_batch": 8,
+      "saved_activations_per_sequence_bytes": 3417620480.0,
+      "saved_activations_bytes": 27882058752.0,
+      "peak_allocated_bytes": 34589521408.0,
+      "fitted_on_micro_batches": [
+        1,
+        2
+      ]
+    }
+  },
+  "a100_nvidia_smi_peaks_mib": {
+    "tuning_micro4_seq2048": 13535.1,
+    "pretraining_run": 37219.5
+  },
+  "note": "    python -m benchmarks.vram_breakdown              # every point in a fresh process, then one record     python -m benchmarks.vram_breakdown point --micro-batch 4 --seq-len 2048   # one point, prints JSON"
+}
